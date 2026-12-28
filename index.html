@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sachin Kumar Yadav | MIS & Automation</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfdfc;--ink:#10261c;--mute:#4f665b;--line:#cfe0d6;--green:#12714a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1c16;--ink:#e7f3ec;--mute:#9fb8ac;--line:#254034;--green:#5fd39d}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main,header,footer{max-width:760px;margin:auto;padding:24px 20px}
+header{padding-top:56px}
+h1{font-size:clamp(2.2rem,9vw,3.8rem);line-height:1.05}
+h2{font-size:1.4rem;border-bottom:2px solid var(--green);margin:28px 0 14px;padding-bottom:4px}
+h3{font-size:1.05rem}
+a{color:var(--green)}
+p,.mute{color:var(--mute)}
+.bar{display:flex;gap:10px;border:1px solid var(--line);margin:20px 0;padding:10px 12px;font-family:Consolas,monospace;min-height:48px;overflow-wrap:anywhere}
+.bar b{color:var(--green)}
+ul{padding-left:20px}
+.row{border:1px solid var(--line);padding:14px;margin-top:-1px;transition:background .2s,border-color .2s}
+.row:hover{border-color:var(--green)}
+nav a{margin-right:16px;display:inline-block}
+.in{animation:in .6s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="in">
+<h1>Sachin Kumar Yadav</h1>
+<p>MIS and Automation Specialist, New Delhi</p>
+<div class="bar"><b>fx</b><span id="type" aria-label="Excel, VBA and Python automation">=AUTOMATE("Excel", "VBA", "Python")</span></div>
+<nav><a href="mailto:01001sachin@gmail.com">Email me</a><a href="https://www.linkedin.com/in/sachinyadav07/">LinkedIn</a><a href="https://github.com/Sachin-01001">GitHub</a></nav>
+</header>
+<main>
+<h2>About</h2>
+<p>I have about 2.5 years of MIS experience with Advanced Excel, VBA macros and Python tools built with AI assistance. I turn repetitive manual work into automated steps.</p>
+
+<h2>Experience</h2>
+<div class="row"><h3>MIS, Networld Corporation</h3><p>Aug 2026 to Present</p><ul><li>Built Python and local-server automation tools with Claude and ChatGPT.</li><li>Automated bulk USPS tracking and book data extraction.</li></ul></div>
+<div class="row"><h3>MIS, Satkartar Shopping Pvt. Ltd.</h3><p>Mar 2024 to Aug 2026</p><ul><li>Prepared daily, monthly and yearly sales reports.</li><li>Reported agent performance, call quality and campaign conversion.</li><li>Automated Excel reports with advanced formulas.</li></ul></div>
+
+<h2>Projects</h2>
+<div class="row"><h3>Bulk USPS Tracker</h3><p>Tracks thousands of pasted tracking IDs automatically in the background.</p></div>
+<div class="row"><h3>Book Data Extractor</h3><p>Collects book details from ISBNs, titles, links or PDFs and prepares new listings.</p></div>
+
+<h2>GitHub repositories</h2>
+<div id="repos"><p>Loading repositories…</p></div>
+
+<h2>Skills</h2>
+<p>Advanced Excel, VBA Macros, AI-assisted automation, Python scripting, reporting and data handling</p>
+
+<h2>Education</h2>
+<p>BCA (pursuing), IGNU<br>12th pass</p>
+
+<h2>Languages</h2>
+<p>Hindi, English</p>
+</main>
+<footer class="mute">Sachin Kumar Yadav</footer>
+<script>
+const el=document.getElementById('type'),text=el.textContent;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let i=0;el.textContent='';
+  const t=setInterval(()=>{el.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(t)},55);
+}
+const box=document.getElementById('repos');
+function msg(m){box.innerHTML='';const p=document.createElement('p');p.textContent=m;box.append(p)}
+fetch('https://api.github.com/users/Sachin-01001/repos?sort=updated&per_page=100')
+.then(r=>{if(!r.ok)throw 0;return r.json()})
+.then(list=>{
+  if(!list.length)return msg('New public repositories will appear here.');
+  box.innerHTML='';
+  list.forEach((r,n)=>{
+    const d=document.createElement('div');d.className='row in';d.style.animationDelay=n*60+'ms';
+    const h=document.createElement('h3'),a=document.createElement('a'),p=document.createElement('p');
+    a.href=r.html_url;a.textContent=r.name;h.append(a);
+    p.textContent=r.description||r.language||'';
+    d.append(h,p);box.append(d);
+  });
+})
+.catch(()=>msg('Repositories could not be loaded. Use the GitHub link at the top.'));
+</script>
+</body>
+</html>
