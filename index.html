@@ -2,235 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sachin Kumar Yadav | Data Analyst Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sachin Yadav | Data Analyst & AI Automation</title>
 <style>
-:root{color-scheme:dark;--bg:#f4f7ff;--card:#ffffffd9;--ink:#0c1433;--mute:#4a557a;--a:#0077b6;--b:#7b2ff7;--line:#0c143322}
-@media(prefers-color-scheme:dark){:root{--bg:#050914;--card:#0d1630cc;--ink:#eaf0ff;--mute:#9aa8cf;--a:#22e1ff;--b:#a970ff;--line:#8fb4ff26}}
-*{box-sizing:border-box;margin:0}
+:root{--bg:#05070d;--card:#0d1320;--line:#1c2740;--txt:#e8eefc;--mut:#8b9ac0;--a:#4da3ff;--b:#7c5cff}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;overflow-x:hidden}
-canvas{position:fixed;inset:0;z-index:-1}
-#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--a),var(--b));z-index:9}
-nav{display:flex;gap:18px;justify-content:center;padding:16px;font-family:Consolas,monospace;flex-wrap:wrap}
-a{color:var(--a);text-decoration:none}
-section,header{max-width:960px;margin:auto;padding:48px 20px}
-header{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
-h1{font-size:clamp(2.6rem,11vw,5.6rem);line-height:1;letter-spacing:-.03em;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite}
-@keyframes flow{to{background-position:200%}}
-h2{font-size:1.8rem;margin-bottom:20px}
-p,li{color:var(--mute)}
-.type{font:clamp(1rem,4.5vw,1.4rem) Consolas,monospace;min-height:2.4em;margin:18px 0}
-.type::after{content:"▌";color:var(--a);animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.btn{display:inline-block;border:1px solid var(--a);border-radius:8px;padding:10px 18px;margin:0 8px 8px 0;transition:box-shadow .3s,transform .3s}
-.btn:hover{box-shadow:0 0 24px var(--a);transform:translateY(-3px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .2s,border-color .2s}
-.card:hover{border-color:var(--a)}
-.card h3{margin-bottom:6px;overflow-wrap:anywhere}
-.num{font:700 2.4rem Consolas,monospace;color:var(--a)}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font:.85rem Consolas,monospace}
-.flow span{border:1px solid var(--line);border-radius:6px;padding:4px 8px;animation:pulse 4s infinite}
-.flow span:nth-child(2){animation-delay:1s}.flow span:nth-child(3){animation-delay:2s}.flow span:nth-child(4){animation-delay:3s}
-@keyframes pulse{0%,20%{border-color:var(--a);box-shadow:0 0 14px var(--a)}35%,100%{box-shadow:none}}
-.chips span{display:inline-block;border:1px solid var(--b);border-radius:30px;padding:6px 14px;margin:4px;animation:bob 4s ease-in-out infinite}
-.chips span:nth-child(even){animation-delay:-2s}
-@keyframes bob{50%{transform:translateY(-6px)}}
-.time{border-left:2px solid var(--a);padding-left:18px}
-.time .card{margin-bottom:16px}
-.rv{opacity:0;transform:translateY(30px);transition:.7s}
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at 80% 10%,rgba(77,163,255,.18),transparent),radial-gradient(500px 400px at 10% 70%,rgba(124,92,255,.15),transparent);pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;backdrop-filter:blur(12px);background:rgba(5,7,13,.6);border-bottom:1px solid var(--line);z-index:10}
+nav b{letter-spacing:2px}
+nav a{color:var(--mut);text-decoration:none;margin-left:22px;font-size:14px}
+nav a:hover{color:var(--a)}
+section{position:relative;z-index:1;padding:110px 6vw 60px;max-width:1100px;margin:auto}
+.hero{min-height:100vh;display:flex;align-items:center;gap:50px;flex-wrap:wrap}
+.hero .t{flex:1 1 340px}
+.tag{color:var(--a);letter-spacing:3px;font-size:13px;text-transform:uppercase}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.05;margin:14px 0;background:linear-gradient(90deg,#fff,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:18px;line-height:1.6;max-width:520px}
+.btns{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}
+.p{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;box-shadow:0 0 30px rgba(77,163,255,.4)}
+.s{border:1px solid var(--line);color:var(--txt)}
+.s:hover{border-color:var(--a)}
+.photo{flex:0 1 320px;position:relative}
+.photo:before{content:"";position:absolute;inset:-14px;border-radius:28px;background:conic-gradient(from 0deg,var(--a),var(--b),transparent,var(--a));filter:blur(22px);opacity:.55;animation:spin 8s linear infinite}
+.photo img{position:relative;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:24px;border:1px solid var(--line);background:var(--card)}
+@keyframes spin{to{transform:rotate(360deg)}}
+h2{font-size:30px;margin-bottom:26px}
+h2 span{color:var(--a)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat b{font-size:32px;color:var(--a);display:block}
+.stat small{color:var(--mut)}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skills span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--mut);background:var(--card);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;transition:.25s;text-decoration:none;color:inherit;display:block}
+.card:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 10px 40px rgba(77,163,255,.18)}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:14px;line-height:1.5}
+.card em{display:inline-block;margin-top:12px;font-style:normal;font-size:12px;color:var(--a)}
+.contact{text-align:center}
+.contact p{color:var(--mut);margin-bottom:22px}
+footer{position:relative;z-index:1;text-align:center;color:var(--mut);padding:30px;font-size:13px;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(30px);transition:.8s}
 .rv.on{opacity:1;transform:none}
-ul{padding-left:18px}
-.ph{width:min(240px,65vw);aspect-ratio:1;border-radius:50%;padding:4px;margin-bottom:24px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 0 40px var(--b);animation:bob 5s ease-in-out infinite}
-.ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-footer{text-align:center;padding:30px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-
-:root{--bg:#06062b;--card:#0e0e44;--ink:#fff;--mute:#c5c7e6;--a:#ffc107;--b:#ff9100;--line:#ffc10738}
-h1{background:none;color:var(--ink);animation:none;font-size:clamp(2.4rem,9vw,4.8rem);text-transform:uppercase}
-h1 em{display:block;font-style:normal;color:var(--a)}
-h2{display:inline-block;border:2px solid var(--a);border-radius:10px;padding:2px 14px;font-size:1.3rem}
-header{flex-direction:row;flex-wrap:wrap-reverse;align-items:center;justify-content:center;gap:40px}
-header>.txt{flex:1 1 320px}
-.ph{margin:0;background:#fff;padding:8px;width:min(300px,72vw)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.cols h3.t{color:var(--a);margin-bottom:12px}
-.btn.fill{background:var(--a);color:#06062b}
 </style>
 </head>
 <body>
-<div id="prog"></div>
-<canvas id="net"></canvas>
-<nav><a href="#about">about</a><a href="#work">experience</a><a href="#projects">projects</a><a href="#contact">contact</a></nav>
+<nav><b>SY</b><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
 
-<!-- ========== EDIT: NAME, PHOTO, BUTTONS ========== -->
-<header><div class="txt">
+<section class="hero" id="top">
+  <div class="t">
+    <div class="tag">Data Analyst &bull; AI Automation</div>
+    <h1>Sachin Yadav</h1>
+    <p>I turn messy data into clean answers. I build scrapers, trackers and AI powered tools that do hours of repetitive work in minutes.</p>
+    <div class="btns">
+      <a class="btn p" href="#projects">View projects</a>
+      <a class="btn s" href="https://www.linkedin.com/in/sachinyadav07">LinkedIn</a>
+      <a class="btn s" href="mailto:01001sachin@gmail.com">Email me</a>
+    </div>
+  </div>
+  <div class="photo"><img src="profile.jpg" alt="Sachin Yadav"></div>
+</section>
 
-<p><b style="color:var(--a)">DATA ANALYST</b> PORTFOLIO</p>
-<h1>Sachin <em>Kumar</em> Yadav</h1>
-<div class="type" id="type"></div>
-<div><a class="btn" href="#projects">View projects</a><a class="btn fill" download="Sachin_Kumar_Yadav_CV.pdf" href="cv.pdf">Download CV</a></div>
-</div><div class="ph"><img src="photo.jpg" alt="Sachin Kumar Yadav"></div></header>
-
-
-<!-- ========== EDIT: ABOUT and NUMBERS (change both data-n and the number) ========== -->
 <section id="about" class="rv">
-<h2>Data, cleaned and automated</h2>
-<p>MIS professional moving into data analysis. I work with Advanced Excel, VBA and Python tools built with AI assistance to turn manual work into clear reports.</p>
-<div class="grid" style="margin-top:20px">
-<div class="card"><div class="num" data-n="10000" data-s="+">10000+</div><p>tracking IDs handled in bulk</p></div>
-<div class="card"><div class="num" data-n="2" data-s=".5">2.5</div><p>years in MIS (approx.)</p></div>
-<div class="card"><div class="num" data-n="2" data-s="">2</div><p>featured automation projects</p></div>
-</div>
+  <h2>About <span>me</span></h2>
+  <div class="stats">
+    <div class="stat"><b id="n">0</b><small>Public projects</small></div>
+    <div class="stat"><b>AI</b><small>Automation focus</small></div>
+    <div class="stat"><b>Python</b><small>Data and scraping</small></div>
+    <div class="stat"><b>Excel</b><small>Reports and export</small></div>
+  </div>
+  <br>
+  <div class="skills"><span>Python</span><span>Data Analysis</span><span>Web Scraping</span><span>Excel</span><span>JavaScript</span><span>Gemini AI</span><span>Browser Extensions</span><span>Automation</span></div>
 </section>
 
-
-<!-- ========== EDIT: SKILLS (one 
-<li> line = one skill) ========== -->
-<section class="rv"><h2>Technical Skills</h2><div class="grid">
-<div class="card"><h3>Programming</h3><ul>
-<li>Python (AI-assisted)</li>
-<li>VBA Macros</li></ul></div>
-<div class="card"><h3>Data Tools</h3><ul>
-<li>Advanced Excel</li>
-<li>Claude and ChatGPT</li></ul></div>
-<div class="card"><h3>Reporting</h3><ul>
-<li>Sales reports</li>
-<li>Agent performance</li>
-<li>Campaign conversion</li></ul></div>
-<div class="card"><h3>Automation</h3><ul>
-<li>Data extraction</li>
-<li>Bulk tracking</li>
-<li>Excel formulas</li></ul></div></div></section>
-
-
-<!-- ========== EDIT: EDUCATION and EXPERIENCE ========== -->
-<section id="work" class="rv"><h2>Education &amp; Experience</h2><div class="cols"><div><h3 class="t">EDUCATION</h3><div class="card"><h3>BCA (Pursuing)</h3><p>IGNU</p></div>
-<div class="card" style="margin-top:16px"><h3>12th Pass</h3><p>Languages: Hindi, English</p></div></div><div><h3 class="t">EXPERIENCE</h3>
-
-<div class="time">
-<div class="card"><h3>MIS, Networld Corporation</h3><p>Aug 2026 to Present</p><ul>
-<li>Automated bulk USPS tracking.</li>
-<li>Automated book data extraction for new listings.</li></ul></div>
-<div class="card"><h3>MIS, Satkartar Shopping Pvt. Ltd.</h3><p>Mar 2024 to Aug 2026</p><ul>
-<li>Daily, monthly and yearly sales reports.</li>
-<li>Agent performance, call quality and campaign conversion.</li>
-<li>Excel reports automated with formulas.</li></ul></div>
-</div>
-</div></div></section>
-
-
-<!-- ========== EDIT: PROJECTS ========== -->
 <section id="projects" class="rv">
-<h2>Featured projects</h2>
-<div class="grid">
-<div class="card"><h3>Bulk USPS Tracker</h3><p>Tracks thousands of IDs in the background.</p><div class="flow"><span>Paste IDs</span>→<span>Track</span>→<span>Collect</span>→<span>Export</span></div></div>
-<div class="card"><h3>Book Data Extractor</h3><p>Reads ISBNs, titles, links or PDFs and prepares new listings.</p><div class="flow"><span>Input</span>→<span>Extract</span>→<span>Deduplicate</span>→<span>List</span></div></div>
-</div>
-<h2 style="margin-top:36px">Live from GitHub</h2>
-<div class="grid" id="repos"><p>Loading repositories…</p></div>
+  <h2>My <span>projects</span></h2>
+  <div class="grid" id="list"><div class="card"><p>Loading projects...</p></div></div>
 </section>
 
-
-<!-- ========== EDIT: EMAIL, WHATSAPP, LINKEDIN links ========== -->
-<section id="contact" class="rv">
-<h2>Let’s work together</h2>
-<a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=01001sachin@gmail.com" target="_blank" rel="noopener">✉ Email</a><a class="btn fill" href="https://wa.me/916392368788">💬 WhatsApp</a><a class="btn" href="https://www.linkedin.com/in/sachinyadav07/">LinkedIn</a><a class="btn" href="https://github.com/Sachin-01001">GitHub</a>
+<section id="contact" class="contact rv">
+  <h2>Let's <span>connect</span></h2>
+  <p>Open to data analyst and automation opportunities.</p>
+  <div class="btns" style="justify-content:center">
+    <a class="btn p" href="mailto:01001sachin@gmail.com">01001sachin@gmail.com</a>
+    <a class="btn s" href="https://www.linkedin.com/in/sachinyadav07">LinkedIn</a>
+    <a class="btn s" href="https://github.com/sachin-01001">GitHub</a>
+  </div>
 </section>
-<footer><p>Sachin Kumar Yadav, New Delhi</p></footer>
+<footer>&copy; Sachin Yadav</footer>
 
 <script>
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const $=s=>document.querySelector(s);
-
-
-// ========== EDIT: TYPING WORDS ==========
-const words=['Data Analyst','MIS Automation','Excel & VBA','Python Tools'];
-let w=0,i=0,del=false;
-(function type(){
-  const t=words[w];
-  if(calm){$('#type').textContent=words.join(' | ');return}
-  i+=del?-1:1;$('#type').textContent='> '+t.slice(0,i);
-  let wait=del?45:90;
-  if(i===t.length){del=true;wait=1400}
-  if(i===0){del=false;w=(w+1)%words.length}
-  setTimeout(type,wait);
-})();
-
-function count(el){
-  const n=+el.dataset.n,s=el.dataset.s;let k=0;
-  const t=setInterval(()=>{k++;el.textContent=Math.round(n*k/40)+s;if(k===40)clearInterval(t)},30);
-}
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  e.target.classList.add('on');
-  if(!calm)e.target.querySelectorAll('.num').forEach(count);
-  io.unobserve(e.target);
-}),{threshold:.08});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-
-addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%'});
-
-const c=$('#net'),x=c.getContext('2d');let pts=[],m={x:-999,y:-999};
-function size(){c.width=innerWidth;c.height=innerHeight;pts=Array.from({length:Math.min(80,innerWidth/14|0)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,dx:Math.random()-.5,dy:Math.random()-.5}))}
-function draw(){
-  x.clearRect(0,0,c.width,c.height);
-  const col=getComputedStyle(document.documentElement).getPropertyValue('--a').trim();
-  x.fillStyle=x.strokeStyle=col;
-  pts.forEach((p,a)=>{
-    p.x+=p.dx;p.y+=p.dy;
-    if(p.x<0||p.x>c.width)p.dx*=-1;
-    if(p.y<0||p.y>c.height)p.dy*=-1;
-    x.globalAlpha=.7;x.fillRect(p.x,p.y,2,2);
-    [...pts.slice(a+1),m].forEach(q=>{
-      const d=Math.hypot(p.x-q.x,p.y-q.y);
-      if(d<110){x.globalAlpha=(1-d/110)*.35;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}
-    });
-  });
-  if(!calm)requestAnimationFrame(draw);
-}
-addEventListener('pointermove',e=>m={x:e.clientX,y:e.clientY});
-addEventListener('resize',size);
-size();draw();
-
-const box=$('#repos');
-function msg(t){box.innerHTML='';const p=document.createElement('p');p.textContent=t;box.append(p)}
-fetch('https://api.github.com/users/Sachin-01001/repos?sort=updated&per_page=100')
+const list=document.getElementById("list");
+fetch("https://api.github.com/users/sachin-01001/repos?per_page=100&sort=updated")
 .then(r=>{if(!r.ok)throw 0;return r.json()})
-.then(list=>{
-  if(!list.length)return msg('New public repositories will appear here.');
-  box.innerHTML='';
-  list.forEach(r=>{
-    const d=document.createElement('div');d.className='card';
-    const h=document.createElement('h3'),a=document.createElement('a'),p=document.createElement('p');
-    a.href=r.html_url;a.textContent=r.name;h.append(a);
-    p.textContent=r.description||r.language||'';
-    d.append(h,p);box.append(d);
+.then(repos=>{
+  const skip=["sachin-01001","sachin-01001.github.io","github.io"];
+  const use=repos.filter(r=>!r.fork&&!skip.includes(r.name.toLowerCase()));
+  list.textContent="";
+  document.getElementById("n").textContent=use.length;
+  use.forEach(r=>{
+    const a=document.createElement("a");a.className="card";a.href=r.html_url;a.target="_blank";
+    const h=document.createElement("h3");h.textContent=r.name.replace(/[_-]/g," ");
+    const p=document.createElement("p");p.textContent=r.description||"Open the repository to see details.";
+    const e=document.createElement("em");e.textContent=(r.language||"Code")+"  \u2192";
+    a.append(h,p,e);list.append(a);
   });
-})
-.catch(()=>msg('Repositories could not be loaded. Use the GitHub link below.'));
-</script>
-<script>
-fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():0).then(d=>{
-if(!d)return;
-const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x||'';if(c)e.className=c;return e};
-const blocks=s=>s.trim().split(/\n\s*\n/).map(b=>b.split('\n').map(l=>l.trim()).filter(Boolean)).filter(b=>b.length);
-const card=(l,sub)=>{const c=el('div','','card');c.style.marginBottom='16px';c.append(el('h3',l[0]));let rest=l.slice(1);
-if(sub&&rest.length)c.append(el('p',rest.shift()));
-if(rest.length){const u=el('ul');rest.forEach(i=>u.append(el('li',i)));c.append(u)}return c};
-const cols=document.querySelectorAll('#work .cols>div');
-[[d.education,0],[d.experience,1]].forEach(([s,i])=>cols[i].replaceChildren(cols[i].querySelector('h3'),...blocks(s).map(l=>card(l,true))));
-const sk=[...document.querySelectorAll('section')].find(s=>s.querySelector('h2')?.textContent==='Technical Skills').querySelector('.grid');
-sk.replaceChildren(...blocks(d.skills).map(l=>card(l,false)));
-const n=d.name.trim().split(/\s+/),h=document.querySelector('h1');
-h.replaceChildren(n[0]+' ');if(n.length>2)h.append(el('em',n.slice(1,-1).join(' ')));if(n.length>1)h.append(n[n.length-1]);
-document.querySelector('#about p').textContent=d.about;
-const set=(q,u)=>document.querySelectorAll(q).forEach(a=>a.href=u);
-set('a[href*="mail.google"]','https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(d.email));
-set('a[href*="wa.me"]','https://wa.me/'+d.whatsapp.replace(/\D/g,''));
-set('a[href*="linkedin.com"]',d.linkedin);
-}).catch(()=>{});
+}).catch(()=>{list.innerHTML='<a class="card" href="https://github.com/sachin-01001?tab=repositories"><h3>See all projects on GitHub</h3></a>'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on")}),{threshold:.1});
+document.querySelectorAll(".rv").forEach(x=>io.observe(x));
 </script>
 </body>
 </html>
